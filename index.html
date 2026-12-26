@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#070b14">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="WAPE Technologies builds digital products, software and technology solutions for businesses.">
@@ -10,7 +12,16 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("WAPE App is ready"))
+      .catch(error => console.error("App error:", error));
+  });
+}
+</script>
+  body{
   font-family:Arial, sans-serif;
   background:#070b14;
   color:#f5f7ff;
