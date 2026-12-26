@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "wape-technologies-v1";
+const CACHE_NAME = "wape-technologies-v2";
 
 const FILES_TO_CACHE = [
   "./",
