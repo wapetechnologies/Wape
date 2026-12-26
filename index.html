@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="sw">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>WAPE Technologies</title>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #080f20;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: #0b1528;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav h2 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 2px;
+    }
+
+    nav h2 span {
+      color: #38bdf8;
+    }
+
+    .menu-btn {
+      background: transparent;
+      color: white;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    #menu {
+      display: none;
+      position: absolute;
+      top: 65px;
+      right: 15px;
+      left: 15px;
+      background: #111c32;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px #0006;
+    }
+
+    #menu.show {
+      display: block;
+    }
+
+    #menu a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 15px;
+      border-bottom: 1px solid #263550;
+    }
+
+    #menu a:hover {
+      color: #38bdf8;
+    }
+
+    section {
+      padding: 65px 25px;
+      scroll-margin-top: 70px;
+    }
+
+    #home {
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(
+        135deg, #080f20, #10264b
+      );
+    }
+
+    .small-title {
+      color: #38bdf8;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: 46px;
+      line-height: 1.1;
+      margin: 20px 0;
+    }
+
+    h1 span {
+      color: #38bdf8;
+    }
+
+    p {
+      color: #aab8cc;
+      line-height: 1.7;
+    }
+
+    .main-btn {
+      display: inline-block;
+      background: #38bdf8;
+      color: #080f20;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      width: fit-content;
+      margin-top: 15px;
+    }
+
+    .main-btn:hover {
+      background: white;
+    }
+
+    h2 {
+      font-size: 28px;
+    }
+
+    .services-grid {
+      display: grid;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .service-card {
+      background: #111c32;
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid #263550;
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      border-color: #38bdf8;
+      transform: translateY(-5px);
+    }
+
+    .service-card .emoji {
+      font-size: 35px;
+    }
+
+    .service-card h3 {
+      color: #38bdf8;
+    }
+
+    #contact {
+      background: #0b1528;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: #111c32;
+      border: 1px solid #263550;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      color: white;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    #message {
+      color: #38bdf8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      color: #aab8cc;
+      border-top: 1px solid #263550;
+      font-size: 13px;
+    }
+
+    @media (min-width: 768px) {
+
+      nav {
+        padding: 20px 8%;
+      }
+
+      .menu-btn {
+        display: none;
+      }
+
+      #menu {
+        display: flex;
+        position: static;
+        background: transparent;
+        padding: 0;
+        gap: 25px;
+      }
+
+      #menu a {
+        border: none;
+        padding: 5px;
+      }
+
+      section {
+        padding: 90px 8%;
+      }
+
+      h1 {
+        font-size: 70px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- MENU -->
+
+  <nav>
+
+    <h2>WAPE<span>.</span></h2>
+
+    <button class="menu-btn"
+            onclick="toggleMenu()"
+            aria-label="Fungua menu"
+            aria-expanded="false">
+      ☰
+    </button>
+
+    <div id="menu">
+
+      <a href="#home"
+         onclick="closeMenu()">Home</a>
+
+      <a href="#about"
+         onclick="closeMenu()">About</a>
+
+      <a href="#services"
+         onclick="closeMenu()">Services</a>
+
+      <a href="#contact"
+         onclick="closeMenu()">Contact</a>
+
+    </div>
+
+  </nav>
+
+  <!-- HOME -->
+
+  <section id="home">
+
+    <div class="small-title">
+      INNOVATION • TECHNOLOGY • GROWTH
+    </div>
+
+    <h1>
+      Teknolojia kwa ajili ya
+      <span>ukuaji.</span>
+    </h1>
+
+    <p>
+      WAPE Technologies inalenga kujenga
+      mifumo ya kidijitali inayorahisisha
+      biashara Tanzania, Afrika na duniani.
+    </p>
+
+    <a href="#services" class="main-btn">
+      Gundua zaidi →
+    </a>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <div class="small-title">WHO WE ARE</div>
+
+    <h2>Kuhusu WAPE</h2>
+
+    <p>
+      WAPE Technologies ni mradi wa
+      teknolojia unaolenga kutengeneza
+      suluhisho za kisasa kwa wafanyabiashara,
+      wajasiriamali na makampuni.
+    </p>
+
+    <p>
+      Dhamira yetu ni kutumia teknolojia
+      kurahisisha kazi, kuongeza ufanisi
+      na kufungua fursa mpya za biashara.
+    </p>
+
+  </section>
+
+  <!-- SERVICES -->
+
+  <section id="services">
+
+    <div class="small-title">WHAT WE BUILD</div>
+
+    <h2>Huduma zetu</h2>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+
+        <div class="emoji">📊</div>
+
+        <h3>WAPE Business</h3>
+
+        <p>
+          Mfumo wa kusimamia mauzo,
+          bidhaa, madeni, matumizi
+          na faida za biashara.
+        </p>
+
+      </div>
+
+      <div class="service-card">
+
+        <div class="emoji">📱</div>
+
+        <h3>WAPE Digital</h3>
+
+        <p>
+          Teknolojia za kurahisisha
+          shughuli za kidijitali na
+          kuboresha ufanisi wa biashara.
+        </p>
+
+      </div>
+
+      <div class="service-card">
+
+        <div class="emoji">🛒</div>
+
+        <h3>WAPE Market</h3>
+
+        <p>
+          Mfumo unaolenga kuunganisha
+          wanunuzi na wauzaji kupitia
+          teknolojia ya mtandao.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="small-title">LET'S CONNECT</div>
+
+    <h2>Wasiliana nasi</h2>
+
+    <p>
+      Una wazo la biashara au unahitaji
+      suluhisho la kiteknolojia?
+    </p>
+
+    <form onsubmit="sendMessage(event)">
+
+      <input type="text"
+             id="name"
+             placeholder="Jina lako"
+             required>
+
+      <input type="tel"
+             id="phone"
+             placeholder="Namba yako ya simu"
+             required>
+
+      <textarea id="text"
+                placeholder="Andika ujumbe wako"
+                required></textarea>
+
+      <button class="main-btn" type="submit">
+        Tuma ujumbe
+      </button>
+
+    </form>
+
+    <p id="message"></p>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <h2>WAPE<span style="color:#38bdf8">.</span></h2>
+
+    <p>
+      Building technology for the future.
+    </p>
+
+    © 2026 WAPE Technologies.
+    All rights reserved.
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    function toggleMenu() {
+
+      const menu =
+        document.getElementById("menu");
+
+      const button =
+        document.querySelector(".menu-btn");
+
+      menu.classList.toggle("show");
+
+      const open =
+        menu.classList.contains("show");
+
+      button.setAttribute(
+        "aria-expanded", open
+      );
+
+      button.textContent =
+        open ? "✕" : "☰";
+    }
+
+    function closeMenu() {
+
+      const menu =
+        document.getElementById("menu");
+
+      const button =
+        document.querySelector(".menu-btn");
+
+      menu.classList.remove("show");
+
+      button.setAttribute(
+        "aria-expanded", "false"
+      );
+
+      button.textContent = "☰";
+    }
+
+    function sendMessage(event) {
+
+      event.preventDefault();
+
+      const name =
+        document.getElementById("name").value;
+
+      document.getElementById("message")
+        .textContent =
+        "Asante " + name +
+        "! Fomu yako imejazwa.";
+
+    }
+
+  </script>
+
+</body>
+
+</html>
