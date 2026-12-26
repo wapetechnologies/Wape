@@ -1,0 +1,12 @@
+
+{
+  "name": "WAPE TECHNOLOGIES",
+  "short_name": "WAPE",
+  "description": "Building the Digital Future",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070b14",
+  "theme_color": "#070b14"
+}
